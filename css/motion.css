@@ -1,0 +1,138 @@
+/* Gabay motion, from the app's own spec:
+   Claude.md mobile app design/gabay_build/MOTION.md (tokens in lib/motion.ts).
+   Linked last on every page. CSS only; nothing loops.
+   Rule: start states live only in keyframes (with fill-mode both on elements
+   that actually animate), never as a base opacity: 0, so content can never be
+   stuck invisible if an animation doesn't run. */
+
+/* ---------- tokens (define once, never inline durations elsewhere) ---------- */
+:root {
+  /* MOTION.md Tokens table */
+  --m-enter-dur: 200ms;
+  --m-enter-ease: cubic-bezier(.2, .85, .25, 1);
+  --m-enter-rise: 9px;
+  --m-stagger: 30ms;
+  --m-stagger-max: 140ms;
+  --m-ring-dur: 550ms;
+  --m-ring-ease: cubic-bezier(.4, 0, .2, 1);
+  --m-bar-dur: 450ms; /* kept for parity with MOTION.md; scroll-driven bars have no time duration */
+  --m-bar-ease: cubic-bezier(.4, 0, .2, 1);
+  --m-press-dur: 90ms;
+  --m-press-scale: .987;
+  --m-reduce-dur: 120ms;
+
+  /* MOTION.md §4 splash: horizon 0-280ms, sun 0-340ms */
+  --m-horizon-dur: 280ms;
+  --m-sun-dur: 340ms;
+
+  /* hero load schedule (site-only, built on the splash order) */
+  --m-hero-text-at: 240ms;   /* eyebrow, h1, subline, buttons: splash "wordmark" slot */
+  --m-hero-phone-at: 420ms;  /* phone + glow: splash "tagline" slot */
+  --m-hero-ring-at: 620ms;   /* after the phone lands (420 + 200) */
+  --m-hero-tiles-at: 1170ms; /* tiles rise after the ring finishes (620 + 550) */
+  --m-tile-stagger: 60ms;
+  --m-glow-dur: var(--m-ring-dur);
+}
+
+/* ---------- keyframes (start states only; the end is the element's own style) ---------- */
+@keyframes m-rise {
+  from { opacity: 0; transform: translateY(var(--m-enter-rise)); }
+}
+@keyframes m-fade {
+  from { opacity: 0; }
+}
+@keyframes m-horizon {
+  from { opacity: 0; transform: scaleX(.14); }
+}
+/* sun starts 0.45 x its own diameter low: the sun's outer diameter is 40/31 of
+   the layer's height, so 0.45 x 40/31 = 58% of the layer */
+@keyframes m-sun {
+  from { transform: translateY(58%); }
+}
+@keyframes m-ring {
+  from { --value: 0; }
+}
+@keyframes m-bar {
+  from { width: 0; }
+}
+
+/* ---------- .m-enter: load entrance, --i in reading order ---------- */
+.m-enter {
+  animation: m-rise var(--m-enter-dur) var(--m-enter-ease) both;
+  animation-delay: calc(var(--m-enter-at, 0ms) + min(calc(var(--i, 0) * var(--m-stagger)), var(--m-stagger-max)));
+}
+.hero .m-enter { --m-enter-at: var(--m-hero-text-at); }
+.hero .phone.m-enter { --m-enter-at: var(--m-hero-phone-at); --i: 0; }
+
+/* glow fades up with the phone (opacity only: its transform centres it) */
+.hero__stage .hero__glow {
+  animation: m-fade var(--m-glow-dur) ease-out var(--m-hero-phone-at) both;
+}
+
+/* ---------- .m-dawn: the hero mark rises like the app's splash ---------- */
+/* the sun sits under the horizon in the markup; clipping the mark's box
+   hides the part of the sun still below the horizon line */
+.m-dawn { overflow: hidden; }
+.m-dawn .hero-mark__horizon {
+  animation: m-horizon var(--m-horizon-dur) var(--m-enter-ease) both;
+}
+.m-dawn .hero-mark__sun {
+  animation: m-sun var(--m-sun-dur) var(--m-enter-ease) both;
+}
+
+/* ---------- .m-ring: the hero ring sweeps 0 -> its --value once ---------- */
+.m-ring {
+  animation: m-ring var(--m-ring-dur) var(--m-ring-ease) var(--m-hero-ring-at) both;
+}
+
+/* ---------- .m-tile: floating tiles rise once, then stay still ---------- */
+.m-tile {
+  animation: m-rise var(--m-enter-dur) var(--m-enter-ease) both;
+  animation-delay: calc(var(--m-hero-tiles-at) + var(--i, 0) * var(--m-tile-stagger));
+}
+
+/* ---------- buttons: press ---------- */
+.btn { transition: transform var(--m-press-dur) ease-out; }
+.btn:active { transform: scale(var(--m-press-scale)); }
+
+/* ---------- scroll entrances (only where view() is supported) ---------- */
+/* Without support none of this applies: sections and bars are simply visible
+   at their final state. */
+@supports (animation-timeline: view()) {
+  .m-reveal {
+    animation: m-rise auto var(--m-enter-ease) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+
+  /* The bars sit inside the showcase row, a horizontal scroller on small
+     screens, so their own view() would track that row, not the page. They
+     follow a timeline named on the showcase section instead, over the part
+     of its entry where the Progress phone's bars come on screen. */
+  .shots { view-timeline: --m-shots block; }
+  .m-bar {
+    animation: m-bar auto var(--m-bar-ease) both;
+    animation-timeline: --m-shots;
+    animation-range: entry 60% entry 95%;
+  }
+}
+
+/* ---------- reduced motion: 120ms opacity fades, no transforms ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .m-enter,
+  .m-tile,
+  .m-reveal,
+  .m-dawn,
+  .hero__stage .hero__glow {
+    animation: m-fade var(--m-reduce-dur) ease-out both;
+    animation-delay: 0ms;
+    animation-timeline: auto;
+    animation-range: normal;
+  }
+  .m-dawn .hero-mark__horizon,
+  .m-dawn .hero-mark__sun,
+  .m-ring,
+  .m-bar { animation: none; }
+  .btn { transition: none; }
+  .btn:active { transform: none; }
+}

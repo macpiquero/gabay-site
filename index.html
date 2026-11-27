@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gabay · small, steady routines for a quieter walk of faith</title>
+<title>Gabay · Small, Steady Routines for a Quieter Walk of Faith</title>
 <meta name="description" content="Gabay is a calm spiritual-habit tracker for Android: prayer, Bible reading, devotion, journaling and worship, with optional small groups. In closed testing on Google Play.">
 <meta name="theme-color" content="#F1EDE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1B1A18" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="gabay">
-<meta property="og:description" content="small, steady routines for a quieter walk of faith.">
+<meta property="og:title" content="Gabay">
+<meta property="og:description" content="Small, steady routines for a quieter walk of faith.">
 <meta property="og:url" content="https://macpiquero.github.io/gabay-site/">
 <meta property="og:image" content="https://macpiquero.github.io/gabay-site/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,91 +19,263 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/phone-screens.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
-<a class="skip-link" href="#main">skip to content</a>
+<a class="skip-link" href="#main">Skip to Content</a>
 
 <header class="site-header">
-  <a class="logo" href="./" aria-label="gabay home"><span class="mark" aria-hidden="true"></span><span class="logo__word">gabay</span></a>
+  <a class="logo" href="./" aria-label="Gabay home"><span class="mark" aria-hidden="true"></span><span class="logo__word">Gabay</span></a>
   <nav class="site-nav" aria-label="main">
-    <a href="#how">how it works</a>
-    <a href="privacy/">privacy</a>
-    <a class="nav-cta" href="testers/">become a tester</a>
+    <a href="#how">How It Works</a>
+    <a href="privacy/">Privacy</a>
+    <a class="nav-cta" href="testers/">Become a Tester</a>
   </nav>
 </header>
 
 <main id="main">
 
   <section class="hero wrap">
-    <span class="mark mark--lg" aria-hidden="true"></span>
+    <span class="hero-mark m-dawn" aria-hidden="true"><span class="hero-mark__sun"></span><span class="hero-mark__horizon"></span></span>
     <div class="hero__text">
-      <span class="eyebrow">for android · in closed testing</span>
-      <h1>gabay</h1>
-      <p class="hero__tagline">small, steady routines for a quieter walk of faith.</p>
+      <span class="eyebrow m-enter" style="--i:0">For Android · In Closed Testing</span>
+      <h1 class="m-enter" style="--i:1">A Quieter Walk of Faith</h1>
+      <p class="hero__tagline m-enter" style="--i:2">Small, steady routines for prayer, Bible reading and devotion, with an optional small group to walk with.</p>
     </div>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="testers/">become a tester<span class="icon i-arrow-right" aria-hidden="true"></span></a>
-      <a class="btn btn--secondary" href="#how">how it works<span class="icon i-arrow-down" aria-hidden="true"></span></a>
+    <div class="hero__actions m-enter" style="--i:3">
+      <a class="btn btn--primary" href="testers/">Become a Tester<span class="icon i-arrow-right" aria-hidden="true"></span></a>
+      <a class="btn btn--secondary" href="#how">How It Works<span class="icon i-arrow-down" aria-hidden="true"></span></a>
     </div>
+    <figure class="hero__stage" aria-label="Gabay's Home screen: a daily progress ring at 3 of 5, with morning and afternoon routines">
+      <span class="hero__glow" aria-hidden="true"></span>
+      <span class="float-tile float-tile--1 m-tile tile" style="--i:0" aria-hidden="true"><span class="icon i-hand-heart"></span></span>
+      <span class="float-tile float-tile--2 m-tile tile tile--sand" style="--i:1" aria-hidden="true"><span class="icon i-book-open"></span></span>
+      <span class="float-tile float-tile--3 m-tile tile" style="--i:2" aria-hidden="true"><span class="icon i-pen-line"></span></span>
+      <span class="float-tile float-tile--4 m-tile tile tile--sand" style="--i:3" aria-hidden="true"><span class="icon i-music"></span></span>
+      <span class="float-tile float-tile--5 m-tile tile" style="--i:4" aria-hidden="true"><span class="icon i-users"></span></span>
+      <div class="phone phone--hero m-enter">
+        <div class="app" aria-hidden="true">
+          <div class="app__status">
+            <span class="app__time">9:41</span>
+            <span class="app__sys"><span class="app__signal"><i></i><i></i><i></i><i></i></span><span class="app__wifi"></span><span class="app__battery"></span></span>
+          </div>
+          <div class="app__body">
+            <div class="app__top">
+              <span class="app__brand"><span class="mark"></span><span class="app__word">Gabay</span></span>
+              <span class="app__date">FRI 27 NOV</span>
+            </div>
+            <div class="app__greet">
+              <span class="app__avatar"><span>A</span></span>
+              <span class="app__hello"><span class="app__hello-sub">Good morning!</span><span class="app__hello-name">Ana</span></span>
+              <span class="app__streak"><span class="icon i-zap"></span><span class="app__streak-num">4</span></span>
+            </div>
+            <div class="app-card app-card--hero">
+              <div class="app-card__main">
+                <span class="app-card__eyebrow"><span class="mark"></span><span>Today's Rhythm</span></span>
+                <span class="app-card__title">Your Daily Progress</span>
+                <span class="app-card__link">See Progress ›</span>
+              </div>
+              <span class="app-ring m-ring" style="--value: .6"><span class="app-ring__num">3</span><span class="app-ring__of">of 5</span></span>
+            </div>
+            <p class="app__note">Two more for today</p>
+            <div class="app-section">
+              <div class="app-section__head"><span class="app-label">Morning</span><span class="app-section__rule"></span><span class="app-section__count">2/2</span></div>
+              <div class="app-row"><span class="app-row__tile"><span class="icon i-hand-heart"></span></span><span class="app-row__name">Morning Prayer</span><span class="app-check is-done"></span></div>
+              <div class="app-row"><span class="app-row__tile"><span class="icon i-book-open"></span></span><span class="app-row__name">Bible Reading</span><span class="app-check is-done"></span></div>
+            </div>
+            <div class="app-section">
+              <div class="app-section__head"><span class="app-label">Afternoon</span><span class="app-section__rule"></span><span class="app-section__count">1/2</span></div>
+              <div class="app-row"><span class="app-row__tile"><span class="icon i-pen-line"></span></span><span class="app-row__name">Journal</span><span class="app-check is-done"></span></div>
+              <div class="app-row"><span class="app-row__tile"><span class="icon i-music"></span></span><span class="app-row__name">Worship</span><span class="app-check"></span></div>
+            </div>
+          </div>
+          <div class="app__tabbar">
+            <span class="app__tab is-active"><span class="icon i-house"></span><span class="app__tab-label">Home</span></span>
+            <span class="app__tab"><span class="icon i-book-open"></span><span class="app__tab-label">Bible</span></span>
+            <span class="app__tab app__tab--add"><span class="app__add"><span class="icon i-plus"></span></span></span>
+            <span class="app__tab"><span class="icon i-users"></span><span class="app__tab-label">Group</span></span>
+            <span class="app__tab"><span class="icon i-user"></span><span class="app__tab-label">You</span></span>
+          </div>
+        </div>
+      </div>
+    </figure>
   </section>
 
-  <section class="shots" aria-label="app screenshots">
+  <section class="shots m-reveal" aria-label="App Screens">
     <div class="shots__row">
-      <figure class="shot">
-        <div class="phone"><img src="screenshots/1-today.png" width="1080" height="2400" alt="Today screen: a daily progress ring showing 4 of 7, a 50-day streak, and routines grouped by time of day"></div>
-        <figcaption><span class="shot__title">today</span><span class="shot__text">a soft ring for the day, routines grouped by morning, afternoon and evening.</span></figcaption>
+      <figure class="shot" aria-label="Gabay's Bible reader open at John 3 in the World English Bible, with Jesus' words in sage green">
+        <div class="phone">
+          <div class="app" aria-hidden="true">
+            <div class="app__status">
+              <span class="app__time">9:41</span>
+              <span class="app__sys"><span class="app__signal"><i></i><i></i><i></i><i></i></span><span class="app__wifi"></span><span class="app__battery"></span></span>
+            </div>
+            <div class="app__body app__body--bare">
+              <div class="app-nav">
+                <span class="app-circle"><span>←</span></span>
+                <span class="app-nav__book">JOHN <span class="app-nav__caret">˅</span></span>
+                <span class="app-circle app-circle--aa"><span>Aa</span></span>
+              </div>
+              <div class="app-reader">
+                <div class="app-reader__head">
+                  <span class="app-reader__title">John 3</span>
+                  <span class="app-reader__sub">World English Bible</span>
+                </div>
+                <p class="app-reader__para"><sup>1</sup>&nbsp;Now there was a man of the Pharisees named Nicodemus, a ruler of the Jews. <sup>2</sup>&nbsp;He came to Jesus by night and said to him, “Rabbi, we know that you are a teacher who has come from God, for no one can do these signs that you do, unless God is with him.”</p>
+                <p class="app-reader__para"><sup>3</sup>&nbsp;Jesus answered him, <span class="app-reader__jesus">“Most certainly I tell you, unless one is born anew, he can’t see God’s Kingdom.”</span></p>
+                <p class="app-reader__para"><sup>4</sup>&nbsp;Nicodemus said to him, “How can a man be born when he is old? Can he enter a second time into his mother’s womb and be born?”</p>
+                <p class="app-reader__para"><sup>5</sup>&nbsp;Jesus answered, <span class="app-reader__jesus">“Most certainly I tell you, unless one is born of water and Spirit, he can’t enter into God’s Kingdom.</span></p>
+              </div>
+            </div>
+            <div class="app-chapnav">
+              <span class="app-chapnav__btn">‹&nbsp;&nbsp;John 2</span>
+              <span class="app-chapnav__btn">John 4&nbsp;&nbsp;›</span>
+            </div>
+          </div>
+        </div>
+        <figcaption><span class="shot__title">Read</span><span class="shot__text">Read the Bible, or follow a plan that keeps your place each day.</span></figcaption>
       </figure>
-      <figure class="shot">
-        <div class="phone"><img src="screenshots/2-progress.png" width="1080" height="2400" loading="lazy" alt="Progress screen: days you showed up this month and a monthly heatmap"></div>
-        <figcaption><span class="shot__title">progress</span><span class="shot__text">a monthly heatmap of the days you showed up. no flames, no leaderboards.</span></figcaption>
+      <figure class="shot" aria-label="Gabay's Progress screen: 18 days showed up this month, with a November calendar heatmap and per-routine consistency bars">
+        <div class="phone">
+          <div class="app" aria-hidden="true">
+            <div class="app__status">
+              <span class="app__time">9:41</span>
+              <span class="app__sys"><span class="app__signal"><i></i><i></i><i></i><i></i></span><span class="app__wifi"></span><span class="app__battery"></span></span>
+            </div>
+            <div class="app__body app__body--bare">
+              <div class="app-nav app-nav--start">
+                <span class="app-circle"><span>←</span></span>
+                <span class="app-nav__title">Progress</span>
+              </div>
+              <div class="app-seg">
+                <span>Week</span><span class="is-active">Month</span><span>Year</span>
+              </div>
+              <div class="app-card app-card--stat">
+                <div class="app-stat">
+                  <span class="app-stat__eyebrow">This Month</span>
+                  <span class="app-stat__num">18</span>
+                  <span class="app-stat__label">Days You Showed Up</span>
+                </div>
+                <span class="app-spark"><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:85%"></i></span>
+              </div>
+              <div class="app-card app-heatcard">
+                <div class="app-heatcard__head"><span class="app-heatcard__month">November 2026</span><span class="app-heatcard__kept">18 of 30 kept</span></div>
+                <div class="app-heat"><i class="is-3"></i><i class="is-4"></i><i></i><i class="is-2"></i><i class="is-4"></i><i class="is-3"></i><i></i><i class="is-4"></i><i class="is-2"></i><i></i><i class="is-3"></i><i class="is-4"></i><i></i><i class="is-2"></i><i class="is-4"></i><i class="is-3"></i><i></i><i></i><i class="is-4"></i><i class="is-3"></i><i class="is-2"></i><i></i><i class="is-4"></i><i></i><i class="is-3"></i><i></i><i class="is-3"></i><i class="is-future"></i><i class="is-future"></i><i class="is-future"></i></div>
+                <div class="app-heat__legend"><span>None</span><span class="app-heat__keys"><i></i><i class="is-2"></i><i class="is-3"></i><i class="is-4"></i></span><span>All</span></div>
+              </div>
+              <div class="app-section">
+                <div class="app-section__head"><span class="app-label">By Routine</span><span class="app-section__rule"></span></div>
+                <div class="app-bar-row">
+                  <div class="app-bar-row__top"><span class="app-row__tile"><span class="icon i-hand-heart"></span></span><span class="app-row__name">Morning Prayer</span><span class="app-bar-row__pct">74%</span></div>
+                  <span class="app-bar"><span class="app-bar__fill m-bar" style="--w:74%"></span></span>
+                </div>
+                <div class="app-bar-row">
+                  <div class="app-bar-row__top"><span class="app-row__tile"><span class="icon i-book-open"></span></span><span class="app-row__name">Bible Reading</span><span class="app-bar-row__pct">52%</span></div>
+                  <span class="app-bar"><span class="app-bar__fill m-bar" style="--w:52%"></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><span class="shot__title">Progress</span><span class="shot__text">A month of the days you showed up. No flames, no leaderboards.</span></figcaption>
       </figure>
-      <figure class="shot">
-        <div class="phone"><img src="screenshots/3-group.png" width="1080" height="2400" loading="lazy" alt="Group screen: 3 of 4 members checked in today, with shared group routines"></div>
-        <figcaption><span class="shot__title">group</span><span class="shot__text">shared routines, and who has checked in today. never which routine.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="screenshots/4-add-routine.png" width="1080" height="2400" loading="lazy" alt="Add routine sheet: name, time of day and frequency"></div>
-        <figcaption><span class="shot__title">add a routine</span><span class="shot__text">pick a name, a time of day and how often.</span></figcaption>
+      <figure class="shot" aria-label="Gabay's Group screen for Thursday Circle: 3 of 4 members checked in today, with shared routines showing how many kept each one, never who">
+        <div class="phone">
+          <div class="app" aria-hidden="true">
+            <div class="app__status">
+              <span class="app__time">9:41</span>
+              <span class="app__sys"><span class="app__signal"><i></i><i></i><i></i><i></i></span><span class="app__wifi"></span><span class="app__battery"></span></span>
+            </div>
+            <div class="app__body">
+              <div class="app-nav app-nav--start">
+                <span class="app-nav__title">Group</span>
+                <span class="app-circle app-circle--more"><span>⋯</span></span>
+              </div>
+              <div class="app-chips">
+                <span class="app-chip is-active">Thursday Circle <b>4</b></span>
+                <span class="app-chip app-chip--add">+</span>
+              </div>
+              <div class="app-card app-card--stat app-card--group">
+                <div class="app-stat">
+                  <span class="app-stat__eyebrow">Checked In Today</span>
+                  <span class="app-stat__num">3 <small>of 4</small></span>
+                </div>
+                <span class="app-initials"><span><b>A</b></span><span><b>M</b></span><span><b>J</b></span><span><b>R</b></span></span>
+              </div>
+              <div class="app-section">
+                <div class="app-section__head"><span class="app-label">Group Routines</span><span class="app-section__rule"></span><span class="app-section__count">1/2</span></div>
+                <div class="app-groutine">
+                  <div class="app-groutine__top">
+                    <span class="app-groutine__text"><span class="app-groutine__name">Evening Prayer</span><span class="app-groutine__meta">8:00 pm · Daily</span></span>
+                    <span class="app-check is-done"></span>
+                  </div>
+                  <div class="app-kept"><span class="app-kept__bars"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i></span><span class="app-kept__n">3/4</span></div>
+                </div>
+                <div class="app-groutine">
+                  <div class="app-groutine__top">
+                    <span class="app-groutine__text"><span class="app-groutine__name">Read John Together</span><span class="app-groutine__meta">7:00 am · Daily</span></span>
+                    <span class="app-check"></span>
+                  </div>
+                  <div class="app-kept"><span class="app-kept__bars"><i class="is-on"></i><i class="is-on"></i><i></i><i></i></span><span class="app-kept__n">2/4</span></div>
+                </div>
+              </div>
+              <div class="app-section">
+                <div class="app-section__head"><span class="app-label">Members</span><span class="app-section__rule"></span><span class="app-section__count">4</span></div>
+                <div class="app-member"><span class="app__avatar"><span>A</span></span><span class="app-member__text"><span class="app-member__name">Ana</span><span class="app-member__meta">You · Checked in</span></span><span class="app-check is-done"></span></div>
+                <div class="app-member"><span class="app__avatar"><span>M</span></span><span class="app-member__text"><span class="app-member__name">Mara</span><span class="app-member__meta">Checked in</span></span><span class="app-check is-done"></span></div>
+              </div>
+            </div>
+            <div class="app__tabbar">
+              <span class="app__tab"><span class="icon i-house"></span><span class="app__tab-label">Home</span></span>
+              <span class="app__tab"><span class="icon i-book-open"></span><span class="app__tab-label">Bible</span></span>
+              <span class="app__tab app__tab--add"><span class="app__add"><span class="icon i-plus"></span></span></span>
+              <span class="app__tab is-active"><span class="icon i-users"></span><span class="app__tab-label">Group</span></span>
+              <span class="app__tab"><span class="icon i-user"></span><span class="app__tab-label">You</span></span>
+            </div>
+          </div>
+        </div>
+        <figcaption><span class="shot__title">Group</span><span class="shot__text">Walk with a few others. They see that you showed up, never what.</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="how wrap" id="how">
-    <h2>how it works</h2>
+  <section class="how wrap m-reveal" id="how">
+    <h2>How It Works</h2>
     <ol class="grid-3">
       <li class="step">
         <div class="step__top"><span class="tile"><span class="icon i-list-plus" aria-hidden="true"></span></span><span class="step__num">01</span></div>
-        <h3>add a few routines</h3>
-        <p>prayer, bible reading, devotion, journaling, worship, or one of your own. place each in the morning, afternoon or evening.</p>
+        <h3>Add a Few Routines</h3>
+        <p>Prayer, Bible reading, devotion, journaling, worship, or one of your own — or start a reading plan.</p>
       </li>
       <li class="step">
         <div class="step__top"><span class="tile"><span class="icon i-calendar-check" aria-hidden="true"></span></span><span class="step__num">02</span></div>
-        <h3>check in each day</h3>
-        <p>tap a routine when it's done. the ring fills as the day goes, and the month fills in quietly behind it.</p>
+        <h3>Check In Each Day</h3>
+        <p>Tap a routine when it's done. The ring fills as the day goes, and the month fills in quietly behind it.</p>
       </li>
       <li class="step">
         <div class="step__top"><span class="tile tile--sand"><span class="icon i-users" aria-hidden="true"></span></span><span class="step__num">03</span></div>
-        <h3>walk with a small group</h3>
-        <p>optional. join family, friends or church with a six-character code. they see that you showed up, never what.</p>
+        <h3>Walk With a Small Group</h3>
+        <p>Optional. Join family, friends or church with a six-character code. They see that you showed up, never what.</p>
       </li>
     </ol>
   </section>
 
-  <section class="values" aria-label="what gabay values">
+  <section class="values m-reveal" aria-label="What Gabay Values">
     <ul class="grid-3 wrap">
-      <li><span class="icon i-leaf" aria-hidden="true"></span><span class="values__body"><span class="values__title">no streak pressure</span><span class="values__text">miss a day and nothing breaks. the heatmap simply shows the days you came.</span></span></li>
-      <li><span class="icon i-eye-off" aria-hidden="true"></span><span class="values__body"><span class="values__title">groups see showing up, not details</span><span class="values__text">members see whether you checked in today, never which routine.</span></span></li>
-      <li><span class="icon i-trash-2" aria-hidden="true"></span><span class="values__body"><span class="values__title">your data is yours: delete anytime</span><span class="values__text">delete your account from the app and everything goes with it. <a href="delete-account/">how it works</a></span></span></li>
+      <li><span class="icon i-leaf" aria-hidden="true"></span><span class="values__body"><span class="values__title">No Streak Pressure</span><span class="values__text">Miss a day and nothing breaks. The heatmap simply shows the days you came.</span></span></li>
+      <li><span class="icon i-eye-off" aria-hidden="true"></span><span class="values__body"><span class="values__title">Groups See Showing Up, Not Details</span><span class="values__text">Members see whether you checked in today, never which routine.</span></span></li>
+      <li><span class="icon i-trash-2" aria-hidden="true"></span><span class="values__body"><span class="values__title">Your Data Is Yours: Delete Anytime</span><span class="values__text">Delete your account from the app and everything goes with it. <a href="delete-account/">How Deletion Works</a></span></span></li>
     </ul>
   </section>
 
-  <section class="cta-section wrap">
+  <section class="cta-section wrap m-reveal">
     <div class="cta">
       <div class="cta__text">
-        <h2>help us test gabay</h2>
+        <h2>Help Us Test Gabay</h2>
         <p>Gabay is in closed testing before its public release on Google Play. We need a few people with Android phones to use it for 2 weeks.</p>
       </div>
-      <a class="btn btn--primary" href="testers/">become a tester<span class="icon i-arrow-right" aria-hidden="true"></span></a>
+      <a class="btn btn--primary" href="testers/">Become a Tester<span class="icon i-arrow-right" aria-hidden="true"></span></a>
     </div>
   </section>
 
@@ -112,13 +284,13 @@
 <footer class="site-footer">
   <div class="site-footer__inner wrap">
     <div class="site-footer__brand">
-      <span class="site-footer__logo"><span class="mark mark--sm" aria-hidden="true"></span>gabay</span>
-      <span class="site-footer__tagline">small, steady routines for a quieter walk of faith.</span>
+      <span class="site-footer__logo"><span class="mark mark--sm" aria-hidden="true"></span>Gabay</span>
+      <span class="site-footer__tagline">Small, steady routines for a quieter walk of faith.</span>
     </div>
     <nav class="site-footer__links" aria-label="footer">
-      <a href="privacy/">privacy policy</a>
-      <a href="delete-account/">delete your account</a>
-      <a href="testers/">become a tester</a>
+      <a href="privacy/">Privacy Policy</a>
+      <a href="delete-account/">Delete Your Account</a>
+      <a href="testers/">Become a Tester</a>
     </nav>
     <div class="site-footer__contact">
       <span class="contact"><span class="icon i-mail" aria-hidden="true"></span><a href="mailto:macpiquero00@gmail.com">macpiquero00@gmail.com</a></span>
