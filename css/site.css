@@ -466,8 +466,11 @@ main { flex: 1; width: 100%; }
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
+/* The ul is both .wrap and .grid-3; .grid-3 (later) resets margin/padding,
+   so restore the .wrap centring and side padding here. */
 .values ul {
-  padding-block: 44px;
+  margin-inline: auto;
+  padding: 44px 20px;
   gap: 28px 32px;
 }
 .values li { display: flex; gap: 14px; align-items: flex-start; }
